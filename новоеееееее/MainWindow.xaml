@@ -1,0 +1,83 @@
+﻿<Window x:Class="новоеееееее.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:новоеееееее"
+        mc:Ignorable="d"
+        Title="Система планирования грузоперевозок" Height="450" Width="800">
+    <Grid>
+        <TabControl>
+            <!-- Вкладка для транспортных средств -->
+            <TabItem Header="Транспортные средства">
+                <StackPanel Margin="10">
+                    <GroupBox Header="Добавить ТС">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="txtPlate" Width="120" Margin="5" Text="Гос. номер"/>
+                            <TextBox x:Name="txtModel" Width="120" Margin="5" Text="Модель"/>
+                            <TextBox x:Name="txtMaxWeight" Width="80" Margin="5" Text="Вес (кг)"/>
+                            <TextBox x:Name="txtMaxVolume" Width="80" Margin="5" Text="Объем (м³)"/>
+                            <Button x:Name="btnAddVehicle" Content="Добавить" Click="BtnAddVehicle_Click" Margin="5"/>
+                        </StackPanel>
+                    </GroupBox>
+                    <DataGrid x:Name="dgVehicles" AutoGenerateColumns="False" Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Гос. номер" Binding="{Binding LicensePlate}" Width="100"/>
+                            <DataGridTextColumn Header="Модель" Binding="{Binding Model}" Width="120"/>
+                            <DataGridTextColumn Header="Макс. вес" Binding="{Binding MaxWeight}" Width="80"/>
+                            <DataGridTextColumn Header="Макс. объем" Binding="{Binding MaxVolume}" Width="80"/>
+                            <DataGridCheckBoxColumn Header="Доступен" Binding="{Binding IsAvailable}" Width="70"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Вкладка для товаров -->
+            <TabItem Header="Товары">
+                <StackPanel Margin="10">
+                    <GroupBox Header="Добавить товар">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="txtProductName" Width="150" Margin="5" Text="Название товара"/>
+                            <TextBox x:Name="txtProductCode" Width="100" Margin="5" Text="Артикул"/>
+                            <TextBox x:Name="txtWeightPerUnit" Width="80" Margin="5" Text="Вес (кг/ед.)"/>
+                            <TextBox x:Name="txtVolumePerUnit" Width="80" Margin="5" Text="Объём (м³/ед.)"/>
+                            <TextBox x:Name="txtQuantity" Width="80" Margin="5" Text="Количество"/>
+                            <Button x:Name="btnAddProduct" Content="Добавить" Click="BtnAddProduct_Click" Margin="5"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <DataGrid x:Name="dgProducts" AutoGenerateColumns="False" Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="180"/>
+                            <DataGridTextColumn Header="Артикул" Binding="{Binding Code}" Width="100"/>
+                            <DataGridTextColumn Header="Вес (кг/ед.)" Binding="{Binding WeightPerUnit}" Width="90"/>
+                            <DataGridTextColumn Header="Объём (м³/ед.)" Binding="{Binding VolumePerUnit}" Width="90"/>
+                            <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="80"/>
+                            <DataGridTextColumn Header="Общий вес (кг)" Binding="{Binding TotalWeight}" Width="100"/>
+                            <DataGridTextColumn Header="Общий объём (м³)" Binding="{Binding TotalVolume}" Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Вкладка для отгрузок -->
+            <TabItem Header="Отгрузки">
+                <StackPanel Margin="10">
+                    <GroupBox Header="Создать отгрузку">
+                        <StackPanel>
+                            <ComboBox x:Name="cmbCargoType" Margin="5" Text="Тип груза"/>
+                            <TextBox x:Name="txtWeight" Margin="5" Text="Вес (кг)"/>
+                            <TextBox x:Name="txtVolume" Margin="5" Text="Объем (м³)"/>
+                            <ComboBox x:Name="cmbPickup" Margin="5" Text="Место забора"/>
+                            <ComboBox x:Name="cmbDelivery" Margin="5" Text="Место доставки"/>
+                            <Button x:Name="btnCreateShipment" Content="Создать" Click="BtnCreateShipment_Click" Margin="5"/>
+                        </StackPanel>
+                    </GroupBox>
+                    <DataGrid x:Name="dgShipments" AutoGenerateColumns="False" Margin="5">
+                        <!-- Колонки для отгрузок будут добавлены позже -->
+                    </DataGrid>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
